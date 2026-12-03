@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pintor.com - Orçamentos profissionais</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8ff;color:#172b4d}
+header{background:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0000000b}
+.logo{font-size:25px;font-weight:bold;color:#1765d1}
+.logo span{color:#172b4d}
+.login{color:#1765d1;text-decoration:none;font-weight:bold}
+.hero{padding:75px 8%;background:linear-gradient(120deg,#e8f1ff,#fff)}
+.hero h1{font-size:42px;max-width:600px;margin:0 0 20px}
+.hero p{font-size:18px;color:#64748b;max-width:520px;line-height:1.6}
+button{background:#1765d1;color:white;border:0;padding:15px 25px;border-radius:9px;font-size:16px;font-weight:bold;cursor:pointer}
+.features{padding:45px 8%;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.feature{background:white;padding:25px;border-radius:14px;box-shadow:0 4px 20px #00000008}
+.feature h3{color:#1765d1}
+.feature p{color:#64748b;line-height:1.5}
+footer{text-align:center;padding:25px;color:#64748b}
+#orcamento{display:none;background:white;margin:25px auto;padding:25px;border-radius:15px;max-width:650px}
+input,textarea{width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dbe3ef;border-radius:8px;font-size:16px}
+label{font-weight:bold}
+@media(max-width:600px){.hero h1{font-size:32px}.hero{padding:50px 7%}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Pintor<span>.com</span></div>
+<a class="login" href="#orcamento">Criar orçamento</a>
+</header>
+<section class="hero">
+<h1>Seus orçamentos de pintura, de um jeito profissional.</h1>
+<p>Crie orçamentos organizados, apresente seus serviços aos clientes e tenha seus documentos prontos em PDF.</p>
+<button onclick="abrir()">Criar meu orçamento</button>
+</section>
+<section class="features">
+<div class="feature"><h3>📄 Orçamentos</h3><p>Monte propostas profissionais para seus clientes.</p></div>
+<div class="feature"><h3>⚡ Simples e rápido</h3><p>Preencha os dados e organize seus serviços.</p></div>
+<div class="feature"><h3>📥 PDF</h3><p>Prepare seu orçamento para imprimir ou salvar em PDF.</p></div>
+</section>
+<section id="orcamento">
+<h2>Novo orçamento</h2>
+<label>Nome do cliente</label>
+<input id="cliente" placeholder="Nome completo">
+<label>Telefone</label>
+<input id="telefone" placeholder="(00) 00000-0000">
+<label>Serviços realizados</label>
+<textarea id="servicos" rows="4" placeholder="Descreva os serviços..."></textarea>
+<label>Valor total (R$)</label>
+<input id="valor" type="number" placeholder="0,00">
+<button onclick="gerar()">Gerar orçamento em PDF</button>
+</section>
+<footer>© 2026 Pintor.com - Ferramenta gratuita para orçamentos.</footer>
+<script>
+function abrir(){
+document.getElementById('orcamento').style.display='block';
+document.getElementById('orcamento').scrollIntoView({behavior:'smooth'});
+}
+function gerar(){
+let c=document.getElementById('cliente').value;
+let t=document.getElementById('telefone').value;
+let s=document.getElementById('servicos').value;
+let v=document.getElementById('valor').value;
+if(!c||!s||!v){alert('Preencha cliente, serviços e valor.');return;}
+let w=window.open('','_blank');
+w.document.write(`<h1>Pintor.com</h1><h2>Orçamento de serviços</h2><p><b>Cliente:</b> ${c}</p><p><b>Telefone:</b> ${t}</p><p><b>Serviços:</b><br>${s.replace(/\n/g,'<br>')}</p><h2>Valor total: R$ ${Number(v).toFixed(2).replace('.',',')}</h2><p>Obrigado pela preferência!</p>`);
+w.document.close();
+w.print();
+}
+</script>
+</body>
+</html>
